@@ -17,10 +17,10 @@
 - [ ] Texto fora dos lugares óbvios localizado
 
 ## Fase 3 — Mapeamento
-- [ ] Formato `scr/*.fsb` mapeado (texto, ponteiros, códigos de controle)
-- [ ] Formato `etc/*.dat` mapeado
-- [ ] Extratores gerando TSV
-- [ ] Prova de ida e volta aprovada em cada formato
+- [x] Formato `scr/*.fsb` mapeado (SIR0, strings SJIS/NUL, marcador ▼) — ver docs/MAPEAMENTO.md
+- [x] Formato `etc/*.dat` mapeado (SIR0; separar texto visível de nomes internos)
+- [x] Extrator gerando TSV local (`scripts/04_extrair_textos.py`)
+- [~] Ida-e-volta identidade OK nos 101 arquivos; reinserção com tamanho diferente ainda a provar
 
 ## Fase 4 — Build de identidade
 - [~] ROM reempacotada sem alterações: arquivos internos idênticos após reextrair; teste de abertura no melonDS ainda pendente
