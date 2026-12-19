@@ -92,3 +92,23 @@ sinal empurra a base 2px para baixo. Conferir no teste visual em jogo
 e, se incomodar, redesenhar essas maiúsculas comprimidas.
 - Pendente: confirmar em jogo (melonDS) que o parser de texto aceita os
 códigos 0x8440+ e que os acentos alinham nas caixas de diálogo.
+
+## Classificação visível × interna (scripts/08_classificar.py, 2026-12-18)
+
+De 33.178 ocorrências / 25.824 únicas extraídas:
+- **Visíveis: 15.905 ocorrências / 14.972 únicas** — é o denominador da
+  cobertura da tradução.
+- Internas: 17.273 ocorrências / 10.869 únicas — não traduzir, não contam.
+
+Critérios: arquivos de recurso/debug/fonte inteiros são internos
+(etc/bg, camera, debug*, frame, kanji_*, minigame, movie, novel, pose,
+sound, system_obj*; scr/debug, scr/test*). IDs/rótulos começando com
+$ : ? ~ @ &, nomes de arquivo, funções CamelCase do script, japonês sem
+letras ASCII (rótulos de cena/recurso; o texto visível da versão USA é em
+inglês) e ruído de bytecode são internos. Em scr/, visível é o que termina
+com ▼ (15.023 ocorrências: fala/narração/exame) mais as escolhas de menu
+sem ▼ (78). Em etc/, visíveis: sysmes (60, mensagens de save/sistema),
+file (137, arquivos/dicas), item (149, nomes em inglês), staff (420,
+créditos), room (16, salas) e chara (22, nomes). A tabela por string fica
+em traducao/classificacao.tsv (local). Ressalva: texto em texturas e no
+executável/arm9 é frente separada, fora desta contagem.

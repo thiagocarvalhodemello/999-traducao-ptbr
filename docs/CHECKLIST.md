@@ -24,17 +24,21 @@
 - [x] Reinserção com tamanho diferente provada (`scripts/05_reinserir.py --autoteste`: 42.294 substituições fictícias longa/curta, modos append e deslocar)
 
 ## Fase 4 — Build de identidade
-- [~] ROM reempacotada sem alterações: arquivos internos idênticos após reextrair; teste de abertura no melonDS ainda pendente
+- [x] ROM reempacotada sem alterações: arquivos internos idênticos após reextrair
+- [x] Teste em jogo (melonDS, prints do Thiago 2026-12-18): boot OK com arquivos maiores, acentos aceitos e alinhados, caixas respeitadas; patch de teste aprovado
 
 ## Fase 5 — Fonte
 - [x] Fontes `kanji_*.dat` decodificadas (identidade byte a byte nas 4) + folha de prova local em `build/`
 - [x] Glifos á à â ã é ê í ó ô õ ú ç (maiúsc./minúsc.) desenhados nas 4 fontes (`build/fontes/`, códigos 0x8440-0x8457)
 - [x] Tabela de remapeamento registrada (docs/MAPEAMENTO.md + codificador no `05_reinserir.py`)
-- [ ] Teste visual de acentos em caixa de diálogo (melonDS; inclui maiúsculas da kanji_s)
+- [x] Teste visual de acentos em caixa de diálogo (melonDS, prints do Thiago: aprovado)
+- [x] Patch de teste mínimo gerado (`999_teste_ptbr.zip`: .xdelta de 29.776 bytes + LEIA-ME-TESTE.txt; 29 strings/34 ocorrências — save/sistema, abertura a01b, tutorial/exames a01, todos os acentos; tabela separada `traducao/teste.tsv`, principal intacta; montador `scripts/07_montar_teste.py`)
 
 ## Fase 6 — Tradução
-- [ ] Menus/sistema + título com "Traduções: TheNobre"
-- [ ] Scripts da história (`scr/`) — 0%
+- [x] Classificação visível × interna (`scripts/08_classificar.py`): 14.972 únicas visíveis / 15.905 ocorrências (denominador da cobertura)
+- [~] Lote 1: 3.033 únicas traduzidas (20,3% do visível único) — sysmes completo, prea/preb, a01→a21; dicionário local `traducao/dicionario.tsv`, validação e reinserção append OK
+- [ ] Menus/sistema restantes + título com "Traduções: TheNobre"
+- [ ] Scripts da história (`scr/`) — lote 1 cobre até a21
 - [ ] Itens/puzzles/tutoriais/erros/créditos
 - [ ] Texturas com texto redesenhadas
 

@@ -29,8 +29,34 @@ termos recorrentes e trocadilhos que importam para a trama).
 | digital root | raiz digital | conceito central dos puzzles |
 | bracelet | pulseira | |
 | numbered door | porta numerada | |
+| numbered bracelet | pulseira numerada | |
+| deck (A/B/C/D Deck) | convés A/B/C/D | minúscula, salvo início de frase |
+| Silver (apelido do Junpei) | Prata | apelidos descritivos da narração são traduzidos; codinomes oficiais (Santa, June etc.) ficam |
+| lion / mountain (apelidos) | leão / montanha | idem |
+| Jumpy | Jumpy | apelido que a June usa; manter |
+| room (Room 92/93) | Quarto 92/93 | |
+| card (cartões do puzzle) | cartão | |
+| baccarat | bacará | |
+| medidas imperiais | converter p/ métrico | ex.: 300 feet -> uns 90 metros; EXCEÇÃO: graus Fahrenheit do gelo-9 mantidos nos valores originais (96 etc.), pois a lógica das falas depende deles |
+| ice-9 | gelo-9 | inclusive dentro de 【】 |
+| key card | cartão-chave | |
+| morphogenetic field / morphic resonance | campo morfogenético / ressonância mórfica | dentro de 【】 |
+| funyarinpa | funyarinpa | termo inventado da June; manter |
+| Memory of Escape | Memory of Escape | nome do modo; manter em inglês |
+| escape / novel (seções) | fuga / sequência narrativa | |
+| briefcase / dial | maleta / disco | |
 
 ## Voz de cada personagem
 
-(Preencher conforme os scripts forem traduzidos: tom, nível de formalidade,
-bordões e como cada um trata os outros — você/tu, apelidos etc.)
+- Tratamento geral: **você** (sem tu). Narração em 3ª pessoa literária,
+  distinta dos diálogos.
+- Junpei: jovem, informal, humor seco nos pensamentos, palavrão moderado.
+- June: doce, chama o Junpei de **Jumpy**.
+- Santa: seco, sarcástico, direto.
+- Seven: bruto, direto, palavrão mais pesado.
+- Lotus: afiada, provocativa, inteligente.
+- Snake: formal, educado, preciso.
+- Clover: energética, um pouco infantil.
+- Ace: calmo, autoritário, paternal.
+- Zero: teatral, ameaçador, formalidade encenada.
+- Sistema/menus: claro e direto, com "você".

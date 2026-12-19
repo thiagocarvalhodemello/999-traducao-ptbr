@@ -21,6 +21,6 @@ __pycache__/
 # nunca vao para o GitHub. As tabelas TSV contem o texto original do jogo;
 # se entrassem no historico, tornar o repo publico no final exporia tudo,
 # mesmo apagando os arquivos depois.
-traducao/*.tsv
+traducao/**/*.tsv
 texturas/*
 !texturas/.gitkeep
