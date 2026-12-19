@@ -1,27 +1,94 @@
 # Mapeamento técnico (2026-12-18)
 
 ## SIR0 (scr/*.fsb e etc/*.dat)
-- Header de 16 bytes: magic `SIR0`, u32 em +4 = início da tabela de
-  relocação/ponteiros no fim do arquivo, u32 em +8, zero em +12.
-- Dados a partir do offset 16; strings terminadas em NUL, em Shift-JIS
-  (texto visível em inglês ASCII + pontuação/marcadores SJIS).
-- Marcador `▼` (bytes 81 A5) fecha praticamente toda fala/narração
-  (15.054 ocorrências nos scripts) — é código de controle (avançar página),
-  deve ser preservado na tradução. `【...】` também aparece como marcação.
+- Header de 16 bytes: magic `SIR0`, u32 em +4 = offset do subheader da
+aplicação, u32 em +8 = offset da lista de relocação, zero em +12.
+Corpo em [16, offset da lista); arquivo preenchido com 0xAA até
+múltiplo de 16.
+- Lista de relocação: deltas varint (7 bits, big-endian) dos offsets dos
+campos u32 que contêm ponteiros para dentro do arquivo; termina em 0x00.
+Decodificada e validada nos 100 arquivos SIR0 (78 `scr/*.fsb` +
+22 `etc/*.dat`): 48.053 ponteiros, todos com campo e alvo dentro do
+corpo. Recodificar a lista reproduz os bytes originais.
+- Strings Shift-JIS terminadas em NUL no corpo. Marcador `▼` (81 A5)
+fecha praticamente toda fala/narração (15.054 ocorrências) — código de
+controle (avançar página), preservar. `` também é marcação.
+- **Todas as 21.147 strings com mais de 5 caracteres** (nos arquivos
+SIR0) são referenciadas por pelo menos um ponteiro relocado. As
+strings sem ponteiro têm no máximo 5 caracteres (ruído de estruturas/
+bytecode capturado pelo extrator, não texto visível).
 - Extrator: `scripts/04_extrair_textos.py` gera `traducao/textos.tsv`
-  (local apenas, nunca no GitHub) com arquivo/offset/original/traducao e
-  valida ida-e-volta identidade byte a byte nos 101 arquivos.
-- Escopo medido: scr/ 30.625 strings (24.519 únicas, ~157 mil palavras);
-  etc/ 2.553 strings (1.442 únicas). Parte do etc/ é nome interno de
-  arquivo/recurso (bg, camera, sound, page) e não deve ser traduzida;
-  sysmes/item/chara/staff contêm texto visível (menus, itens, nomes, créditos).
-- Pendente: provar reinserção com texto de tamanho diferente (ponteiros da
-  tabela de relocação) antes da tradução em massa; até lá, tradução deve
-  caber no tamanho original ou a reinserção recalcula offsets.
+(local apenas, nunca no GitHub): scr/ 30.625 strings (24.519 únicas,
+~157 mil palavras); etc/ 2.553 strings (1.442 únicas). Parte do etc/ é
+nome interno de arquivo/recurso e não deve ser traduzida;
+sysmes/item/chara/staff contêm texto visível.
+- `etc/system_obj_v.dat` é o único arquivo de texto potencial **não
+SIR0** (4.992 bytes, sem magic; parece dado gráfico/paleta). As 36
+"strings" que o extrator achou nele são ruído sem espaços; nenhuma
+evidência de texto visível. Não é expansível por esta rota; revisitar
+na fase de texturas se algo aparecer em jogo.
 
-## Fontes etc/kanji_*.dat
-- Também SIR0. Entradas a partir do offset 16 começando pelo código 0x20
-  (espaço), 0x21 (!), 0x22 ("), ... cada entrada traz código, métricas de
-  largura e bitmap do glifo — confirma largura variável por caractere.
-- Pendente: decodificar bitmap/métricas por completo e gerar folha de prova
-  para desenhar á à â ã é ê í ó ô õ ú ç nos códigos livres.
+## Reinserção com tamanho diferente — PROVADA (scripts/05_reinserir.py)
+- Modo **append** (padrão): nenhum byte existente muda de lugar. As
+strings novas vão para um pool acrescentado logo antes da lista de
+relocação; atualizam-se só os valores dos ponteiros que apontavam para
+a string antiga e o campo +8 do header. Bytecode, estruturas e
+eventuais offsets não relocados ficam intactos por construção.
+- Modo **deslocar** (experimental): substitui no lugar deslocando os
+bytes seguintes e recalculando locais/valores de todos os ponteiros
+relocados. Não corrige offsets não relocados, por isso não é o padrão.
+- Autoteste (`05_reinserir.py --autoteste`, ~8 s): nos 100 arquivos
+SIR0, identidade byte a byte nos dois modos; 42.294 substituições
+fictícias (todas as strings reais, versão mais longa e mais curta)
+validadas nos dois modos — ponteiros dentro do corpo, strings
+substituídas exatas (incl. ▼), strings não substituídas preservadas,
+lista de relocação recodificável, padding 0xAA e tamanho múltiplo de
+16. No append, o prefixo original só muda no header+8 e nos campos
+ponteiro das strings substituídas.
+- Exemplo: `scr/a01.fsb` com 484 strings alongadas: 62.528 → 86.208
+bytes (append) ou 66.400 (deslocar). O append gasta mais espaço
+(mantém as strings antigas), mas a ROM tem folga e o arquivo interno
+pode crescer — o reempacotamento do.nds recalcula os offsets.
+- Prova de ponta a ponta: ROM de teste com as 4 fontes acentuadas + uma
+fala de `a01.fsb` substituída por texto PT-BR acentuado via append,
+reempacotada com `03_reempacotar.py` e reextraída: os 5 arquivos
+alterados voltaram idênticos e a fala é encontrada pelo ponteiro.
+(Abertura no melonDS continua pendente — é o teste que falta para
+confirmar em jogo o que a estrutura já garante.)
+
+## Fontes etc/kanji_*.dat — DECODIFICADAS (scripts/06_fonte.py)
+Também SIR0. Corpo = entradas de glifo em sequência; subheader com
+contagem, modo e tabela de offsets (u16, em unidades de 2 bytes a
+partir do offset 16); entradas ordenadas por código; relocação com 3
+ponteiros (header+4, header+8, subheader+12). Remontar a fonte original
+a partir do parse reproduz o arquivo **byte a byte nas 4 fontes**.
+
+Entrada de glifo (8 bytes de cabeçalho + bitmap):
+- +0 u16 código (ASCII ou Shift-JIS big-endian)
+- +2 u8 bearing esquerdo; +3 u8 topo do bitmap na célula
+- +4 i8 ajuste fino; +5 u8 altura do bitmap (linhas)
+- +6 u8 avanço horizontal (largura variável: tinta + ~1)
+- +7 u8 altura de referência da célula
+- +8 bitmap: altura linhas de u16 LE, bit0 = pixel mais à esquerda
+
+Inventário: kanji_n/b/i com 148 glifos, kanji_s com 154 — ASCII
+0x20-0x7E completo + símbolos SJIS (▼,, →, ♪, molduras 0x84A0-BE;
+a kanji_s tem ainda ＡＢＬＲＸＹ e 右下左十上). Nenhum acento latino.
+
+### Acentos PT-BR
+- 24 glifos novos (áàâãéêíóôõúç + maiúsculas) nos códigos SJIS livres
+**0x8440-0x8457** (bloco cirílico: ausente das fontes e sem uso nos
+textos), inseridos em ordem de código. O codificador de texto do
+`05_reinserir.py` já traduz os acentos para esses códigos.
+- Cada glifo copia a letra-base da própria fonte e ganha o sinal no
+mesmo peso; o í troca o ponto pelo acento; a cedilha vai abaixo como
+descendente. Avanço recalculado (tinta + 1).
+- Resultado: kanji_n 148→172 glifos (4.576→5.376 bytes), kanji_b/i
+148→172 (4.432→5.184), kanji_s 154→178 (4.528→5.296). Arquivos em
+`build/fontes/` e folha de prova em `build/folha_prova_fontes.png` +
+`build/amostra_acentos.png` (locais; contêm glifos originais).
+- Ressalva: nas maiúsculas da kanji_s o topo é 0 (sem espaço acima), o
+sinal empurra a base 2px para baixo. Conferir no teste visual em jogo
+e, se incomodar, redesenhar essas maiúsculas comprimidas.
+- Pendente: confirmar em jogo (melonDS) que o parser de texto aceita os
+códigos 0x8440+ e que os acentos alinham nas caixas de diálogo.

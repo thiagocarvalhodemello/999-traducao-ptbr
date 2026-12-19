@@ -44,8 +44,8 @@ Fontes: tópicos de romhacking do GBAtemp sobre o 999 e a ficha da tradução
 
 - [x] Estrutura de pastas, documentação e scripts iniciais criados.
 - [x] Repositório git local inicializado (commit inicial).
-- [ ] GitHub: conectar a conta e criar repositório **privado**
-      (a ROM e os arquivos extraídos ficam fora do git via `.gitignore`).
+- [x] GitHub: conta conectada, repositório **privado** criado e primeiro
+      push feito (a ROM e os arquivos extraídos ficam fora do git).
 
 ### Fase 1 — Receber e conferir a ROM
 
@@ -160,3 +160,4 @@ atualizado com o histórico de versões.
 | 2026-12-18 | 1–2, 4 | ROM recebida em 5 partes .rar, extraída (128 MiB) e conferida: CRC32/MD5/SHA-1 e código BSKE batem com a referência USA. Extração completa: 6.420 arquivos; `scr/` tem 78 `.fsb` (2,4 MB) e `etc/` 26 arquivos (208 KB), incluindo 4 fontes `kanji_*.dat` de ~4,5 KB cada. Arquivos de script começam com o contêiner `SIR0` (Chunsoft). Estimativa bruta por strings: ~49 mil strings prováveis de texto, ~218 mil palavras em scr+etc (inclui IDs/rótulos). Build de identidade reempacotado: reextração idêntica arquivo a arquivo; abertura no melonDS pendente. |
 | 2026-12-18 | 0 | GitHub conectado; repositório `thiagocarvalhodemello/999-traducao-ptbr` criado. Decisão do Thiago: privado até finalizar; arquivos sensíveis (ROM, extraídos, TSVs com texto original, texturas) ficam só locais e nunca entram no GitHub — assim, no lançamento, o repositório vira público só com patch, LEIA-ME, relatório, documentação e scripts para a comunidade. `.gitignore` reforçado para TSVs/texturas. |
 | 2026-12-18 | 0 | Repositório tornado privado pelo Thiago e primeiro push realizado (17 arquivos: documentação e scripts). Acesso e conteúdo conferidos no GitHub após o envio. |
+| 2026-12-18 | 3, 5 | Prova técnica antes da tradução em massa: lista de relocação SIR0 decodificada (48.053 ponteiros em 100 arquivos; todas as strings reais têm ponteiro). Reinseridor `scripts/05_reinserir.py` (append padrão + deslocar experimental) validado com 42.294 substituições fictícias longa/curta e identidade byte a byte. Fontes `kanji_*.dat` decodificadas (identidade byte a byte nas 4) e 24 glifos acentuados desenhados nos códigos livres 0x8440-0x8457 (`scripts/06_fonte.py`, folha de prova local). ROM de teste com fontes+fala acentuada reempacotada e reextraída idêntica. Falta só o teste em jogo no melonDS. |

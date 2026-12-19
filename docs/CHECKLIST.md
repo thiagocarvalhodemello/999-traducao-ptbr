@@ -20,16 +20,17 @@
 - [x] Formato `scr/*.fsb` mapeado (SIR0, strings SJIS/NUL, marcador ▼) — ver docs/MAPEAMENTO.md
 - [x] Formato `etc/*.dat` mapeado (SIR0; separar texto visível de nomes internos)
 - [x] Extrator gerando TSV local (`scripts/04_extrair_textos.py`)
-- [~] Ida-e-volta identidade OK nos 101 arquivos; reinserção com tamanho diferente ainda a provar
+- [x] Ida-e-volta identidade OK nos 100 arquivos SIR0 (`system_obj_v.dat` não é SIR0, sem texto visível)
+- [x] Reinserção com tamanho diferente provada (`scripts/05_reinserir.py --autoteste`: 42.294 substituições fictícias longa/curta, modos append e deslocar)
 
 ## Fase 4 — Build de identidade
 - [~] ROM reempacotada sem alterações: arquivos internos idênticos após reextrair; teste de abertura no melonDS ainda pendente
 
 ## Fase 5 — Fonte
-- [ ] `Kanji_n.dat` decodificado + folha de prova
-- [ ] Glifos á à â ã é ê í ó ô õ ú ç (maiúsc./minúsc.) desenhados
-- [ ] Tabela de remapeamento de códigos registrada
-- [ ] Teste visual de acentos em caixa de diálogo
+- [x] Fontes `kanji_*.dat` decodificadas (identidade byte a byte nas 4) + folha de prova local em `build/`
+- [x] Glifos á à â ã é ê í ó ô õ ú ç (maiúsc./minúsc.) desenhados nas 4 fontes (`build/fontes/`, códigos 0x8440-0x8457)
+- [x] Tabela de remapeamento registrada (docs/MAPEAMENTO.md + codificador no `05_reinserir.py`)
+- [ ] Teste visual de acentos em caixa de diálogo (melonDS; inclui maiúsculas da kanji_s)
 
 ## Fase 6 — Tradução
 - [ ] Menus/sistema + título com "Traduções: TheNobre"
