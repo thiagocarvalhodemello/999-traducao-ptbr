@@ -4,7 +4,7 @@
 - [x] Estrutura de pastas e documentação
 - [x] Scripts iniciais (verificar ROM, extrair, reempacotar)
 - [x] Git local inicializado com commit inicial
-- [~] GitHub conectado e repositório `thiagocarvalhodemello/999-traducao-ptbr` criado (aguardando ficar privado para o primeiro push; TSVs/texturas nunca são enviados)
+- [x] GitHub conectado, repositório privado `thiagocarvalhodemello/999-traducao-ptbr` e primeiro push feito (só docs/scripts; TSVs/texturas nunca são enviados)
 
 ## Fase 1 — ROM
 - [x] Receber o `.nds` USA do Thiago (5 partes .rar, juntadas e extraídas)
