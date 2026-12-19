@@ -3,7 +3,10 @@
 
 Uso: python3 scripts/09_validar_lote.py traducao/lote1/grupo*.tsv
 - Confere cada original contra traducao/classificacao.tsv (visivel).
-- Paridade de ▼ e 【】, sem Ｓ residual, charset permitido, codificacao
+- Paridade de TODOS os codigos de controle (⑲ quebra, ⑳f0./f1./f2.
+  enfase, ⑳wNN. espera, ⑳B? botao, ⑳KNN. icone, ⑳C0-C5/⑳S0. estilo,
+  ⑳n/⑳N, ⑳Z, ▼, 【】, 《》, Ｄ, Ｓ, │), sem Ｓ residual na traducao,
+  charset permitido, codificacao
   PT-BR->jogo sem perda (via 05_reinserir.codificar_texto/decodificar).
 - Detecta conflitos (mesmo original, traducoes diferentes entre grupos).
 - Funde em traducao/dicionario.tsv (original/traducao, local) preservando
@@ -21,7 +24,7 @@ sys.path.insert(0, str(BASE / "scripts"))
 from importlib import import_module
 reinserir = import_module("05_reinserir")
 
-PERMITIDOS_EXTRA = set("áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ▼【】Ｄ→・《》　♪―■")  # 《》/U+3000/♪/―: símbolos do original com glifo nas fontes n/b/i; ■: glifo só na kanji_s (tela de arquivos/dicas, uso do original)
+PERMITIDOS_EXTRA = set("áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ▼【】Ｄ→・《》　♪―■⑲⑳│")  # 《》/U+3000/♪/―: símbolos do original com glifo nas fontes n/b/i; ■: glifo só na kanji_s (tela de arquivos/dicas, uso do original)
 
 
 def charset_ok(s):
@@ -34,6 +37,8 @@ def larguras():
     glifos, _ = fonte.parse_fonte((BASE / "build/fontes/kanji_n.dat").read_bytes())
     por_codigo = {g.codigo: g.avanco for g in glifos}
     def avanco(ch):
+        if ch in "⑲⑳│":
+            return 0
         if ch in reinserir.MAPA_ACENTOS:
             return por_codigo.get(reinserir.MAPA_ACENTOS[ch], 6)
         raw = ch.encode("shift_jis")
@@ -48,6 +53,7 @@ def estimar_caixas(dicionario):
     longas = []
     for o, t in dicionario.items():
         for pagina in t.split("▼"):
+            pagina = reinserir.RE_CODIGOS.sub("", pagina)
             px = sum(avanco(c) for c in pagina)
             if px > 4 * 240:
                 longas.append((px, t))
@@ -84,10 +90,10 @@ def main():
             if not t.strip():
                 erros.append(f"{arq}: traducao vazia {o[:60]!r}")
                 continue
-            if o.count("▼") != t.count("▼"):
-                erros.append(f"{arq}: paridade ▼ {o[:60]!r}")
-            if o.count("【") != t.count("【") or o.count("】") != t.count("】"):
-                erros.append(f"{arq}: paridade 【】 {o[:60]!r}")
+            if reinserir.codigos_controle(o) != reinserir.codigos_controle(t):
+                erros.append(f"{arq}: paridade de codigos "
+                             f"{reinserir.codigos_controle(o)} != "
+                             f"{reinserir.codigos_controle(t)} em {o[:60]!r}")
             if "Ｓ" in t:
                 erros.append(f"{arq}: Ｓ residual {t[:60]!r}")
             if not charset_ok(t):

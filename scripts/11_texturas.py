@@ -126,7 +126,7 @@ for base, text in [("start", "Iniciar"), ("continue", "Continuar"),
         names.append(f"{base}_d.dat")
     add("start", names, btn160, text)
 EDITS["bg/minigame/start/resource/bg_sub.dat"] = [
-    ("Traduções: TheNobre", None, 128, 150, 13, WHITE, BLACK, 200)]
+    ("Traduções: TheNobre", None, 128, 20, 12, WHITE, BLACK, 200)]  # topo: com save, 3 botoes cobriam o credito em cy=150
 EDITS["bg/minigame/start/resource/bg_touch.dat"] = [
     ("pular >", (208, 172, 252, 188), 232, 180, 11, WHITE, BLACK, 44)]
 

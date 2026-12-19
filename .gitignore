@@ -27,3 +27,4 @@ texturas/*
 
 # Listas de revisao citam trechos do original: so locais
 traducao/lote*/revisao_*.txt
+traducao/correcao/revisao_*.txt

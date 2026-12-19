@@ -93,25 +93,44 @@ e, se incomodar, redesenhar essas maiúsculas comprimidas.
 - Pendente: confirmar em jogo (melonDS) que o parser de texto aceita os
 códigos 0x8440+ e que os acentos alinham nas caixas de diálogo.
 
-## Classificação visível × interna (scripts/08_classificar.py, 2026-12-18)
+## Classificação visível × interna (scripts/08_classificar.py)
 
-De 33.178 ocorrências / 25.824 únicas extraídas:
-- **Visíveis: 15.905 ocorrências / 14.972 únicas** — é o denominador da
-  cobertura da tradução.
-- Internas: 17.273 ocorrências / 10.869 únicas — não traduzir, não contam.
+**CORREÇÃO 2026-12-18 (auditoria pós-lote 5, prints do Thiago):** a
+extração original decodificava shift_jis estrito e descartava
+silenciosamente todo chunk com bytes 0x87 — 87 52 = quebra de linha
+interna, 87 53 = prefixo de código (f0./f1./f2. ênfase/cor, wNN.
+espera, B? botão, KNN. ícone, C0-C5/S0. estilo, n/N, Z) — e o filtro
+alpha>=75% eliminava falas curtas com ▼. Perderam-se ~6,3 mil
+ocorrências visíveis, incl. o aviso de ficção da abertura ("This game
+is fiction...", ⑳S0. em scr/a01b.fsb) — ou seja, os "100%" do lote 5
+eram 72,6% do denominador real. Correção: `04_extrair_textos.py`
+mapeia 87 52/87 53 para tokens estáveis ⑲/⑳ no TSV (84 A0 = │,
+separador do debug ⑳C5│) e aceita chunk com ▼/⑲/⑳ e frase limpa com
+espaço; diff contra a tabela antiga: 0 removidas, 0 alteradas, 7.154
+ocorrências novas (83 arquivos). `05_reinserir.py` converte os tokens
+de volta (87 52/87 53/84 A0) com ida-e-volta byte a byte provada nas
+strings perdidas sem tradução; `09_validar_lote.py` exige paridade
+exata de todos os códigos de controle entre original e tradução
+(única exceção histórica: `《What do you want to do?》`, traduzida sem
+《》 no lote 1). "Why do I..." dos prints é texto nos frames do vídeo
+`movie/opening_demo_010.mods` — sem reencodificação viável, vai para o
+RELATORIO final como resto em inglês.
+
+Denominador corrigido, de 40.332 ocorrências / 32.200 únicas extraídas:
+- **Visíveis: 22.197 ocorrências / 20.633 únicas** — denominador oficial.
+- Internas: 18.135 ocorrências / 11.585 únicas — não traduzir, não contam.
 
 Critérios: arquivos de recurso/debug/fonte inteiros são internos
 (etc/bg, camera, debug*, frame, kanji_*, minigame, movie, novel, pose,
-sound, system_obj*; scr/debug, scr/test*). IDs/rótulos começando com
-$ : ? ~ @ &, nomes de arquivo, funções CamelCase do script, japonês sem
-letras ASCII (rótulos de cena/recurso; o texto visível da versão USA é em
-inglês) e ruído de bytecode são internos. Em scr/, visível é o que termina
-com ▼ (15.023 ocorrências: fala/narração/exame) mais as escolhas de menu
-sem ▼ (78). Em etc/, visíveis: sysmes (60, mensagens de save/sistema),
-file (137, arquivos/dicas), item (149, nomes em inglês), staff (420,
-créditos), room (16, salas) e chara (22, nomes). A tabela por string fica
-em traducao/classificacao.tsv (local). Ressalva: texto em texturas e no
-executável/arm9 é frente separada, fora desta contagem.
+sound, system_obj*; scr/debug, scr/test*), assim como o menu de debug
+`⑳C5│...`. IDs/rótulos ($ : ? ~ @ &), nomes de arquivo, funções/tokens
+do script, japonês sem letras ASCII e ruído de bytecode são internos.
+Em scr/, visível é fala com ▼ (mesmo curta/numérica), frase com
+códigos ⑲/⑳ e escolha/frase sem marcador. Em etc/, visíveis: sysmes
+(60), file (169, incl. ajudas com ícones de botão ⑳B?), item (149),
+staff (426), room (16) e chara (22). A tabela por string fica em
+traducao/classificacao.tsv (local). Texto em texturas, executável/arm9
+e vídeo é frente separada, fora desta contagem.
 
 ## Ordem das strings e contexto (lote 3)
 - Dentro de cada .fsb, as strings visíveis estão armazenadas em ordem praticamente alfabética por offset; vizinhas por offset NÃO são vizinhas de cena. Para contexto real seria preciso reconstruir a ordem de execução do bytecode (sequência de ponteiros referenciados), ainda não mapeada. Até lá: traduzir autossuficiente e listar fragmentos ambíguos para revisão.
@@ -154,9 +173,53 @@ executável/arm9 é frente separada, fora desta contagem.
   para a paleta original e recodifica. **93 gráficos de interface**
   redesenhados e conferidos por ida-e-volta (pixels/paleta/células).
   Título: "Traduções: TheNobre" na tela inferior (`bg_sub`), acima do
-  copyright. Restam para a entrega final: rótulos de sala do
-  mapa/topview, mensagens de puzzle, staff/endtelop/file_esc,
-  objetos de cenário com escrita e texturas de item (AT5P).
+  copyright.
+
+### Texturas restantes — FECHADAS (2026-12-18, scripts 14–17)
+- **Mapa/topview:** os "24 rótulos de sala" não existem em gráfico —
+  são máscaras brancas de destaque e overlays sem texto (93 arquivos
+  conferidos visualmente); o nome da sala no mapa é texto renderizado
+  (arm9 + etc/room, já traduzidos). `bg/novel/staff_*` são ilustrações
+  sem texto (créditos são etc/staff). Redesenhados 10: endtelop
+  (FIM/FINAL RUIM/Continua.../O fim... ou será?), seek_a_way_out
+  ("Procure uma saída!"), file_esc (Diário de Bordo, quebra-cabeça de
+  cruz, manual Pushmaster) e file_blank (japonês residual →
+  "Você ainda não obteve este arquivo."). Mantidos: literais de
+  puzzle (STOP/DEAD/HALF/FULL/SLOW), nomes/unidades, marcas.
+- **Puzzles (745 arquivos/32 pastas, todos conferidos):** 65
+  redesenhados (~17 textos únicos): Voltar ×31, Reiniciar ×12,
+  ERRO/erro, 3 frases de erro, "ESTE QUARTO TOQUE É O SEU FIM.",
+  Girar roleta, Lig./Desl., LIG/DESL, PARE ×4, Passos e o manual
+  Pushmaster inteiro. O icon_reset do a51_anagram é gravado
+  espelhado (o jogo espelha de volta) e foi editado desespelhado.
+  Mantidos por serem citados no texto traduzido ou lógica das
+  letras: LOCK/OPEN, FULL/HALF/SLOW/DEAD do telégrafo, Check,
+  Enter/Clr/C/E, OK, teclados/cartas/Morse/bússola.
+- **Cenário (bg/a01..c32, 3.143 arquivos; 439 cenas + 497 objetos
+  inspecionados):** escrita legível em ~35 cenas/objetos; só 2
+  redesenhados — tela de interface a42 (Check/Reset/Back →
+  Conferir/Reiniciar/Voltar) e feltro de bacará b12
+  (BANKER/PLAYER → BANCA/JOGADOR). O resto é literal de puzzle
+  (LOCK/OPEN, EMERGENCE, ALL/ICE, SHELDRAKE-5, acróstico OPEN
+  HERE/BULB etc.), diegético fotográfico (placa "preparation
+  room" 60×9px, telégrafo, relógios) ou rabisco ilegível por
+  design (bilhetes/prontuários cujo conteúdo vem pelo texto).
+- **Itens AT5P (.b3d):** AT5PX é a compressão PX da Chunsoft
+  (família AT4PX/PKDPX de Pokémon Mystery Dungeon; tamanho
+  descomprimido u32). Decodificado = SIR0 de modelo 3D v102 com
+  1 textura 128×128 8bpp + paleta BGR555. Codificador próprio
+  (`scripts/17_itens_at5p.py`) com ida-e-volta e mesmo tamanho
+  nos 159 arquivos. Dos ~30 com escrita, 14 têm palavras
+  traduzíveis e foram redesenhados (tinta, Etanol, MOEDAS DO
+  CASSINO, "Fuja do perigo!", ABERTO ×3, capas dos 3 livros
+  ilustrados ×2 — desenhadas espelhadas como a UV — e capa de
+  música borrada); o resto é número/símbolo universal ou marca
+  ambígua. Teste em jogo pendente (livros espelhados/termômetro).
+- **Total: 184 gráficos redesenhados** (93 interface + 91 nesta
+  fase), todos com prova de reimportação (pixels/paleta/células,
+  resto do SIR0 intacto) e folhas de prova locais. O que resta em
+  inglês/japonês em gráfico está documentado acima com motivo;
+  vídeo MODS (82) sem redesenho viável.
 
 ## Executável (arm9/arm7/overlay/banner, 2026-12-18)
 

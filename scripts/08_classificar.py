@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Classifica strings de traducao/textos.tsv em visiveis x internas.
 
+CORREÇÃO 2026-12-18: denominador refeito após a extração corrigida
+(04_extrair_textos.py; tokens ⑲=87 52 quebra, ⑳=87 53 código).
+⑳C5│... é menu de debug (interna); em scr/, fala com ▼/códigos é
+visível mesmo curta/numérica ("...▼", contas); etc/file.dat com
+códigos de botão ⑳B? é ajuda visível.
+
 Uso: python3 scripts/08_classificar.py
 Gera traducao/classificacao.tsv (local, nunca GitHub) e imprime contagens
 de ocorrencias e unicas por classe/arquivo. Criterios em docs/MAPEAMENTO.md.
@@ -31,20 +37,24 @@ RE_RUIDO = re.compile(r"[ｦ-ﾟ\x00-\x1f]")
 def classificar(arquivo, s):
     if arquivo in ARQUIVOS_INTERNOS or arquivo.startswith(PREFIXOS_INTERNOS):
         return "interna", "arquivo interno/debug/recurso"
+    if s.startswith("⑳C5│"):
+        return "interna", "menu de debug (C5)"
     if RE_RUIDO.search(s):
         return "interna", "ruido/bytecode"
     if RE_ID.match(s):
         return "interna", "id/rotulo"
     if RE_ARQUIVO.search(s):
         return "interna", "nome de arquivo"
-    if not RE_LETRA.search(s):
-        return "interna", "japones interno"
     if arquivo.startswith("scr/"):
-        if s.endswith("▼"):
+        if "▼" in s:
             return "visivel", "fala/narracao/exame"
-        if " " in s:
+        if "⑲" in s or "⑳" in s:
+            return "visivel", "frase com codigo de controle"
+        if " " in s and len(s) >= 4 and re.search(r"[A-Za-z]{2,}", s):
             return "visivel", "escolha/frase sem marcador"
         return "interna", "funcao/token do script"
+    if not RE_LETRA.search(s):
+        return "interna", "japones interno"
     if arquivo == "etc/sysmes.dat":
         if RE_CAIXA_ID.match(s) and " " not in s:
             return "interna", "id de mensagem"
@@ -58,8 +68,8 @@ def classificar(arquivo, s):
             return "interna", "marcador de final dos creditos"
         return "visivel", "creditos"
     if arquivo == "etc/room.dat":
-        if s.endswith("ROOT"):
-            return "interna", "marcador de rota"
+        if s.endswith("ROOT") or "_" in s:
+            return "interna", "marcador de rota/id de sala"
         return "visivel", "nome de sala"
     if arquivo == "etc/chara.dat":
         return "visivel", "nome de personagem"

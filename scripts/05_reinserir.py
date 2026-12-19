@@ -34,6 +34,7 @@ Uso:
       alterados em build/reinseridos/, preservando a estrutura.
 """
 import csv
+import re
 import glob
 import os
 import struct
@@ -49,29 +50,71 @@ CODIGO_BASE_ACENTOS = 0x8440
 MAPA_ACENTOS = {ch: CODIGO_BASE_ACENTOS + i for i, ch in enumerate(ACENTOS)}
 
 
+# Tokens de controle no TSV (correção 2026-12-18, ver 04_extrair_textos.py):
+# ⑲ = 87 52 quebra de linha interna; ⑳ = 87 53 prefixo de código
+# (f0./f1./f2. ênfase, wNN. espera, B? botão, KNN. ícone, C0-C5, S0., n/N, Z);
+# │ = 84 A0 separador do debug ⑳C5│. PUA U+E000+ = par indecodificável.
+TOKENS_CONTROLE = {"⑲": b"\x87\x52", "⑳": b"\x87\x53", "│": b"\x84\xa0"}
+RE_CODIGOS = re.compile(
+    r"⑲|⑳(?:f[0-9]\.|w[0-9]+\.|K[0-9]+\.|S[0-9]\.|C[0-9]|B[A-Z]|n|N|Z)"
+    r"|▼|【|】|《|》|Ｄ|│")
+
+def codigos_controle(txt: str) -> list:
+    """Sequência ordenada de códigos de controle/marcadores de uma string.
+    O validador exige paridade exata entre original e tradução."""
+    return RE_CODIGOS.findall(txt)
+
+
 def codificar_texto(txt: str) -> bytes:
-    """Texto PT-BR (UTF-8) -> bytes do jogo (Shift-JIS + acentos remapeados)."""
+    """Texto PT-BR (UTF-8) -> bytes do jogo (Shift-JIS + acentos remapeados
+    + tokens de controle ⑲/⑳/│ de volta para 87 52/87 53/84 A0)."""
     out = bytearray()
     for ch in txt:
         if ch in MAPA_ACENTOS:
             out += struct.pack(">H", MAPA_ACENTOS[ch])
+        elif ch in TOKENS_CONTROLE:
+            out += TOKENS_CONTROLE[ch]
+        elif ord(ch) >= 0xF0000:  # PUA suplementar: par original indecodificável
+            out += struct.pack(">H", ord(ch) - 0xF0000 + 0x8000)
+        elif 0xE080 <= ord(ch) <= 0xE0FF:  # byte solto original
+            out += bytes([ord(ch) - 0xE000])
+        elif 0xE000 <= ord(ch) <= 0xF8FF:  # PUA cp932 (área de usuário)
+            out += ch.encode("cp932")
         else:
-            out += ch.encode("shift_jis")  # erro claro se não houver glifo/código
+            # cp932 primeiro: extensões IBM/NEC (Ｈ etc.) voltam aos bytes
+            # originais; p/ o resto cp932 == shift_jis. Erro claro sem código.
+            out += ch.encode("cp932")
     return bytes(out)
 
 
 def decodificar_texto(raw: bytes) -> str:
     inv = {v: k for k, v in MAPA_ACENTOS.items()}
+    inv_tok = {v: k for k, v in TOKENS_CONTROLE.items()}
     out, i = [], 0
     while i < len(raw):
-        if i + 1 < len(raw) and struct.unpack_from(">H", raw, i)[0] in inv:
+        par = raw[i:i + 2]
+        if par in inv_tok:
+            out.append(inv_tok[par]); i += 2
+        elif i + 1 < len(raw) and struct.unpack_from(">H", raw, i)[0] in inv:
             out.append(inv[struct.unpack_from(">H", raw, i)[0]])
             i += 2
-        elif raw[i] < 0x80:
-            out.append(chr(raw[i]))
+        elif raw[i] < 0x80 or 0xA1 <= raw[i] <= 0xDF:
+            try: out.append(raw[i:i + 1].decode("shift_jis"))
+            except UnicodeDecodeError: out.append(chr(0xE000 + raw[i]))
             i += 1
+        elif i + 1 >= len(raw):
+            out.append(chr(0xE000 + raw[i])); i += 1
         else:
-            out.append(raw[i:i + 2].decode("shift_jis"))
+            txt = None
+            for enc in ("shift_jis", "cp932"):
+                try:
+                    cand = par.decode(enc)
+                    if cand.encode(enc) == par:  # só se volta aos mesmos bytes
+                        txt = cand; break
+                except (UnicodeDecodeError, UnicodeEncodeError):
+                    pass
+            out.append(txt if txt is not None
+                       else chr(0xF0000 + (par[0] << 8 | par[1]) - 0x8000))
             i += 2
     return "".join(out)
 
