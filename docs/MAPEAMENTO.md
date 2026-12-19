@@ -168,8 +168,12 @@ executável/arm9 é frente separada, fora desta contagem.
   não têm texto visível; banner só tem o título do jogo (mantido).
 - Tradução conservadora (`scripts/13_arm9.py`): cada string PT cabe no
   slot original (sem mover bytes; acentos nos códigos 0x8440+ da fonte),
-  recompressão BLZ via ndspy (432.448→427.744), diff de 208 bytes só
+  recompressão BLZ via ndspy (432.448→432.464), diff de 209 bytes só
   dentro dos 16 slots. Limites de slot forçaram abreviações:
   "No Data"→"Vazio", "laboratory"→"laboratorio" (sem acento),
   "2nd/1st class cabin"→"cabines 2a/1a cl.". Conferir em jogo se o
   mapa renderiza os acentos do arm9 com a fonte acentuada.
+- Ambíguo: `Yes`/`No` ×9 no arm9 podem ser texto ou nome interno de
+  objeto — não traduzidos; resolver com print da tela inicial/save.
+- Recompressão BLZ com `isArm9=True` (preserva prefixo de 0x4000/
+  secure area) + `compressed_static_end` atualizado (0xBB0).
