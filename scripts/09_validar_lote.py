@@ -21,7 +21,7 @@ sys.path.insert(0, str(BASE / "scripts"))
 from importlib import import_module
 reinserir = import_module("05_reinserir")
 
-PERMITIDOS_EXTRA = set("áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ▼【】Ｄ→・《》　♪―")  # 《》/U+3000/♪/―: símbolos do original com glifo nas fontes n/b/i
+PERMITIDOS_EXTRA = set("áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ▼【】Ｄ→・《》　♪―■")  # 《》/U+3000/♪/―: símbolos do original com glifo nas fontes n/b/i; ■: glifo só na kanji_s (tela de arquivos/dicas, uso do original)
 
 
 def charset_ok(s):

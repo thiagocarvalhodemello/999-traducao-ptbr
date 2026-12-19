@@ -70,6 +70,29 @@ termos recorrentes e trocadilhos que importam para a trama).
 | SCORE (puzzle) | SCORE mantido | letras S/C/O/R/E são a lógica; explicar partitura no texto |
 | locker / shutter / winch / catwalk | armário / portinhola / guincho / passarela | |
 | ordinais 1ª/2º etc. | por extenso (primeira, segundo) | ª/º não têm glifo na fonte; idem travessão — vira -- |
+| Guy X / Kanny | Cara X / Kanny mantido | apelido descritivo traduzido; apelido da Akane mantido como Jumpy |
+| Sun key / Mercury key card | chave do Sol / cartão-chave de Mercúrio | planetas traduzidos |
+| EMERGENCE (azulejos) | EMERGENCE mantido | letras são a lógica (E = 14); explicação traduzida |
+| keypad / passcode | teclado numérico / senha ou código | keypad sempre teclado numérico |
+| big/large hospital room | grande sala do hospital | uniformizado, incl. retroativo no dicionário |
+| handle (gaveta/torneira/chave de fenda, porta 2) | alça | mesmo objeto que migra; maçaneta só em porta |
+| Recognition/Deactivation Device | Dispositivo de Reconhecimento / de Desativação | maiúsculas mantidas |
+| VACANT (painel RED) | LIVRE | exceção registrada aos literais de tela, seguindo lotes 1-3 |
+| 107 graus (febre/termômetro) | valor mantido sem conversão | número repetido da trama, como o 96 do gelo-9; 75 °C do original sinalizado |
+| white/black Santa | Papai Noel de branco / de preto | trocadilho Santa-codinome se perde; registrado |
+| church/chapel/altar; stern/bow/starboard | igreja/capela/altar; popa/proa/estibordo | |
+| safe/card reader/gauge/wrench/bolts | cofre/leitor de cartão/medidor/chave inglesa/parafusos | |
+| manacles/shackles; disposal tank | algemas; tanque de descarte | |
+| rabbit hutch; tile; spring (fonte) | cercado dos coelhos; azulejo; fonte | spring = nascente, não mola |
+| scytale cipher | cifra de cítala |
+| ENGAGED (visor RED) | OCUPADO | par do VACANT = LIVRE |
+| Mr. X | Sr. X | padrão Cara X |
+| note (do Zero) / memo | bilhete / recado | memo da cama = recado |
+| study / confinement room / torture room | escritório / sala de confinamento / sala de tortura | nomes de sala do etc/room, minúsculas como o original |
+| Elephant Man | Homem Elefante | apelido descritivo (Lotus p/ Seven) |
+| cargos dos créditos (staff) | traduzidos em Title Case | nomes de pessoas/empresas mantidos exatos, incl. grafias estranhas; marcador [A] preservado |
+| ship's log / medical record | diário de bordo / prontuário médico | etc/file |
+| 【CLEAR】 / 【Back】 | 【CLEAR】 mantido / 【Voltar】 | CLEAR é rótulo de botão; Back traduzido | |
 
 ## Voz de cada personagem
 

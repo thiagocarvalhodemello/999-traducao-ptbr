@@ -115,3 +115,61 @@ executável/arm9 é frente separada, fora desta contagem.
 
 ## Ordem das strings e contexto (lote 3)
 - Dentro de cada .fsb, as strings visíveis estão armazenadas em ordem praticamente alfabética por offset; vizinhas por offset NÃO são vizinhas de cena. Para contexto real seria preciso reconstruir a ordem de execução do bytecode (sequência de ponteiros referenciados), ainda não mapeada. Até lá: traduzir autossuficiente e listar fragmentos ambíguos para revisão.
+
+## Gráficos: AT6P + imagem SIR0 (texturas, 2026-12-18)
+
+- `bg/` tem 5.034 arquivos `.dat` **AT6P** (compressão delta com códigos
+  de comprimento variável; decodificador conhecido da comunidade —
+  plugin 999 do Tinke, de CUE/pleoNeX) e 66 SIR0 (`action.fld/fsb` dos
+  minigames). Não há NCGR/NCLR/NSCR: é formato próprio da Chunsoft.
+- Decodificado, o AT6P é um **SIR0 de imagem**: subheader com
+  (x1,y1,x2,y2,0,?,offset_pixels,offset_paleta,fim_paleta), pixels
+  **lineares 8bpp** (índices; 0 = transparente nos sprites), paleta de
+  256 cores BGR555 (512 bytes) e, nos sprites/botões, tabela de
+  células (x,y,larg,alt em tiles, terminada em 0) depois da paleta —
+  as dimensões saem das células; fundos de tela cheia são 256×192.
+- **Codificador AT6P nosso** (`scripts/10_at6p.py`): inverte os deltas
+  escolhendo o código mais curto (incl. o caso especial de troca com o
+  byte anterior), preserva os bytes desconhecidos do cabeçalho (byte 4
+  e bytes 8–15) e atualiza os tamanhos (u24 em +5 e +0x10).
+  **Prova: ida-e-volta nos 5.034 arquivos — decodificar(recodificar)
+  idêntico e mesmo tamanho em todos.**
+- Inventário com texto: menus/botões em `bg/minigame/{start,save,file,
+  escape,novel,room,item,preview}` (171), calculadora (41), mapa (48,
+  incl. 24 rótulos de sala), puzzles (745 em 32 pastas; texto em
+  icon_quit/reset, mensagens de erro/abertura), salas de exploração
+  `bg/a01..c32` (3.143; dezenas com escrita — bilhetes, placas,
+  monitores), `bg/novel` (831; 682 fundos fotográficos + finais,
+  staff 22, file_esc 16, endtelop), `bg/topview` (45), `cha/` (274,
+  personagens, sem texto), `item/` (159 AT5P `.b3d` + 148 SIR0; ~30
+  itens com escrita na textura), `movie/` (82 MODS; vídeo, sem
+  redesenho viável), `sprite/`+`ssq/` (alerta/ícone; `seek_a_way_out`
+  é cartão de título). Não há tela de carregamento; o equivalente é
+  `save_move_00..07`. Nomes de arquivo japoneses são recuperáveis:
+  bytes SJIS gravados como U+0080–U+00FF; `bytes(ord(c) for c in
+  nome).decode('cp932')`.
+- Redesenho (`scripts/11_texturas.py`, saída local `build/texturas/`):
+  apaga o texto por interpolação do fundo, desenha o PT-BR no mesmo
+  estilo (branco/contorno preto; ciano `_p`; cinza `_d`), quantiza
+  para a paleta original e recodifica. **93 gráficos de interface**
+  redesenhados e conferidos por ida-e-volta (pixels/paleta/células).
+  Título: "Traduções: TheNobre" na tela inferior (`bg_sub`), acima do
+  copyright. Restam para a entrega final: rótulos de sala do
+  mapa/topview, mensagens de puzzle, staff/endtelop/file_esc,
+  objetos de cenário com escrita e texturas de item (AT5P).
+
+## Executável (arm9/arm7/overlay/banner, 2026-12-18)
+
+- `arm9.bin` (432.448 bytes) é **BLZ-comprimido** (724.920 descomprimido).
+  Texto visível fora dos SIR0: **15 nomes de sala do mapa + "No Data"**
+  (offsets 624248 e 626920–627624 no descomprimido). O resto são IDs de
+  script (`$PASS_MAP_*`, funções), nomes de arquivo/classe, debug e SDK
+  (Mobiclip). `arm7.bin` e `_sem_nome/0000.bin` (overlay, 4.612 bytes)
+  não têm texto visível; banner só tem o título do jogo (mantido).
+- Tradução conservadora (`scripts/13_arm9.py`): cada string PT cabe no
+  slot original (sem mover bytes; acentos nos códigos 0x8440+ da fonte),
+  recompressão BLZ via ndspy (432.448→427.744), diff de 208 bytes só
+  dentro dos 16 slots. Limites de slot forçaram abreviações:
+  "No Data"→"Vazio", "laboratory"→"laboratorio" (sem acento),
+  "2nd/1st class cabin"→"cabines 2a/1a cl.". Conferir em jogo se o
+  mapa renderiza os acentos do arm9 com a fonte acentuada.

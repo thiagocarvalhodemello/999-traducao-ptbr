@@ -14,7 +14,7 @@
 ## Fase 2 — Extração e inventário
 - [x] ROM extraída em `extraido/` (6.420 arquivos, 127.742.125 bytes)
 - [x] Inventário de arquivos (`extraido/INVENTARIO.txt`): scr/ 78 .fsb, etc/ 26 arquivos, fontes kanji_*.dat, bg/cha/item/sound/movie
-- [ ] Texto fora dos lugares óbvios localizado
+- [x] Texto fora dos lugares óbvios localizado (arm9 BLZ: 15 salas do mapa + "No Data" traduzidos em `scripts/13_arm9.py`; arm7/overlay sem texto visível; banner = título)
 
 ## Fase 3 — Mapeamento
 - [x] Formato `scr/*.fsb` mapeado (SIR0, strings SJIS/NUL, marcador ▼) — ver docs/MAPEAMENTO.md
@@ -38,11 +38,13 @@
 - [x] Classificação visível × interna (`scripts/08_classificar.py`): 14.972 únicas visíveis / 15.905 ocorrências (denominador da cobertura)
 - [x] Lote 1: 3.033 únicas traduzidas (20,3% do visível único) — sysmes completo, prea/preb, a01→a21; dicionário local `traducao/dicionario.tsv`, validação e reinserção append OK
 - [x] Lote 2: +3.175 únicas (acumulado 6.208/14.972 = 41,5% do visível único) — a21b, a21d, a21e, a31, a31b, a31d, a32, a32b, a32d, a41, a41d, a42, a42b, a42d, abad (3.248 ocorrências); validação e reinserção append cumulativa OK
-- [ ] Menus/sistema restantes + título com "Traduções: TheNobre"
+- [x] Menus/sistema restantes + título com "Traduções: TheNobre" (93 gráficos de interface redesenhados; ver MAPEAMENTO)
 - [x] Lote 3: +3.133 únicas (acumulado 9.341/14.972 = 62,4% do visível único) — aed1, aed2, aed3, b11, b11b, b11d, b12, b12b, b12d, b12e, b21, b21b, b21d, b21e, b31, b31b, b31d, b32 (3.359 ocorrências); validação e reinserção append cumulativa (9.892 ocorrências) OK
-- [ ] Scripts da história (`scr/`) — lotes 1–3 cobrem até b32; próximo: b32b→ced1 (~3.011 únicas), depois m10a→m40a + etc/ restante (~2.620)
-- [ ] Itens/puzzles/tutoriais/erros/créditos
-- [ ] Texturas com texto redesenhadas
+- [x] Lote 4: +3.011 únicas (acumulado 12.352/14.972 = 82,5% do visível único) — b32b, b32d, bbad, bed1–bed4, c21, c21b, c21d, c21e, c31, c31b, c31d, c32, c32b, c32d, ced1 (3.172 ocorrências); validação e reinserção append cumulativa (12.969 ocorrências em 70 arquivos) OK
+- [x] Lote 5 (final de texto): +2.620 únicas (acumulado 14.972/14.972 = **100% do visível único**; 15.905/15.905 ocorrências) — m10a, m20a, m30a, m40a + etc/staff, file, item, chara, room; validação e reinserção append cumulativa (15.905 ocorrências em 75 arquivos) OK
+- [x] Itens/puzzles/tutoriais/erros/créditos (etc/item, file, staff, chara, room no lote 5; sysmes no lote 1)
+- [x] Texturas prioritárias redesenhadas (título+crédito, Start/Continue/menus/botões, save, mapa, calculadora, prévia — 93 arquivos, ida-e-volta provada)
+- [ ] Texturas restantes (rótulos de sala mapa/topview, mensagens de puzzle, staff/endtelop, objetos de cenário, itens AT5P)
 
 ## Fase 7 — Validação
 - [ ] Códigos de controle intactos
