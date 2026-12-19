@@ -1,0 +1,26 @@
+# ROM original e derivados: nunca versionar nem distribuir
+original/*
+!original/.gitkeep
+extraido/*
+!extraido/.gitkeep
+build/*
+!build/.gitkeep
+entrega/*
+!entrega/.gitkeep
+*.nds
+*.xdelta
+*.zip
+*.zip.00*
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Arquivos sensiveis: ficam so locais (maquina do Thiago + workspace),
+# nunca vao para o GitHub. As tabelas TSV contem o texto original do jogo;
+# se entrassem no historico, tornar o repo publico no final exporia tudo,
+# mesmo apagando os arquivos depois.
+traducao/*.tsv
+texturas/*
+!texturas/.gitkeep
