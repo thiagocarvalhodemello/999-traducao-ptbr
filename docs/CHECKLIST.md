@@ -36,9 +36,11 @@
 
 ## Fase 6 — Tradução
 - [x] Classificação visível × interna (`scripts/08_classificar.py`): 14.972 únicas visíveis / 15.905 ocorrências (denominador da cobertura)
-- [~] Lote 1: 3.033 únicas traduzidas (20,3% do visível único) — sysmes completo, prea/preb, a01→a21; dicionário local `traducao/dicionario.tsv`, validação e reinserção append OK
+- [x] Lote 1: 3.033 únicas traduzidas (20,3% do visível único) — sysmes completo, prea/preb, a01→a21; dicionário local `traducao/dicionario.tsv`, validação e reinserção append OK
+- [x] Lote 2: +3.175 únicas (acumulado 6.208/14.972 = 41,5% do visível único) — a21b, a21d, a21e, a31, a31b, a31d, a32, a32b, a32d, a41, a41d, a42, a42b, a42d, abad (3.248 ocorrências); validação e reinserção append cumulativa OK
 - [ ] Menus/sistema restantes + título com "Traduções: TheNobre"
-- [ ] Scripts da história (`scr/`) — lote 1 cobre até a21
+- [x] Lote 3: +3.133 únicas (acumulado 9.341/14.972 = 62,4% do visível único) — aed1, aed2, aed3, b11, b11b, b11d, b12, b12b, b12d, b12e, b21, b21b, b21d, b21e, b31, b31b, b31d, b32 (3.359 ocorrências); validação e reinserção append cumulativa (9.892 ocorrências) OK
+- [ ] Scripts da história (`scr/`) — lotes 1–3 cobrem até b32; próximo: b32b→ced1 (~3.011 únicas), depois m10a→m40a + etc/ restante (~2.620)
 - [ ] Itens/puzzles/tutoriais/erros/créditos
 - [ ] Texturas com texto redesenhadas
 

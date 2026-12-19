@@ -112,3 +112,6 @@ file (137, arquivos/dicas), item (149, nomes em inglês), staff (420,
 créditos), room (16, salas) e chara (22, nomes). A tabela por string fica
 em traducao/classificacao.tsv (local). Ressalva: texto em texturas e no
 executável/arm9 é frente separada, fora desta contagem.
+
+## Ordem das strings e contexto (lote 3)
+- Dentro de cada .fsb, as strings visíveis estão armazenadas em ordem praticamente alfabética por offset; vizinhas por offset NÃO são vizinhas de cena. Para contexto real seria preciso reconstruir a ordem de execução do bytecode (sequência de ponteiros referenciados), ainda não mapeada. Até lá: traduzir autossuficiente e listar fragmentos ambíguos para revisão.

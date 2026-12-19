@@ -45,6 +45,31 @@ termos recorrentes e trocadilhos que importam para a trama).
 | Memory of Escape | Memory of Escape | nome do modo; manter em inglês |
 | escape / novel (seções) | fuga / sequência narrativa | |
 | briefcase / dial | maleta / disco | |
+| puzzle (desafio) | quebra-cabeça | "enigma" só para charada; jigsaw puzzle também quebra-cabeça |
+| operating room / preparation room | sala de operação / sala de preparação | |
+| wheelhouse / helm / steering wheel | casa do leme / leme / roda do leme | |
+| captain's quarters | aposentos do capitão | não "cabine" |
+| shower room | sala dos chuveiros | |
+| communications office | sala de comunicações | |
+| chart room / nautical chart / nautical table | sala de cartas náuticas / carta náutica / tabela náutica | |
+| Earth/Neptune/Jupiter key | chave da Terra / de Netuno / de Júpiter | planetas traduzidos |
+| Building Q / Nonary Project / Group A/Q | Prédio Q / Projeto Nonary / Grupo A/Q | |
+| incinerator / duct / coffin / emblem / indentation | incinerador / duto / caixão / emblema / encaixe | placa ＤINCINERADORＤ traduzida |
+| bottom deck | convés inferior | |
+| resonant event / transmitter / receiver | evento ressonante / transmissor / receptor | Writer/Reader = Escritor/Leitor |
+| epiphany / Ganzfeld experiment | epifania / experimento Ganzfeld | CAS/Cells Alive System mantidos (sigla) |
+| 9th Man | Homem 9 | Cap, Cradle Pharmaceutical, Gigantic mantidos |
+| literais de puzzle/tela | manter em inglês | ALL/ICE/ALL-ICE, LOCK/OPEN, DEAD/RED, zero, dit/dah (Morse), senhas HEAD/SHELDRAKE etc. — a lógica depende das letras |
+| títulos de livros | traduzir | salvo se participarem de acróstico/pista de iniciais (conferir) |
+| morphic fieldset | conjunto de campos mórficos | distinto de campo morfogenético; uniformizado no lote 3 |
+| Santa Claus (trocadilho) | Papai Noel | "Eu sou o Papai Noel"; codinome Santa mantido no resto |
+| Science Boy | Garoto da Ciência | apelido descritivo do manequim |
+| steam engine room / cargo room | sala de máquinas a vapor / sala de carga | crate = caixote (box = caixa) |
+| catwalk | passarela | trocadilho cat/miau mantido como marca; tigerwalk = passarela de tigre |
+| slot machine / reels | máquina caça-níqueis / rolos | chandelier = lustre; stained glass = vitral |
+| SCORE (puzzle) | SCORE mantido | letras S/C/O/R/E são a lógica; explicar partitura no texto |
+| locker / shutter / winch / catwalk | armário / portinhola / guincho / passarela | |
+| ordinais 1ª/2º etc. | por extenso (primeira, segundo) | ª/º não têm glifo na fonte; idem travessão — vira -- |
 
 ## Voz de cada personagem
 

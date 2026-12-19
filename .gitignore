@@ -24,3 +24,6 @@ __pycache__/
 traducao/**/*.tsv
 texturas/*
 !texturas/.gitkeep
+
+# Listas de revisao citam trechos do original: so locais
+traducao/lote*/revisao_*.txt
