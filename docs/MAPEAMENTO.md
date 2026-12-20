@@ -113,7 +113,7 @@ strings perdidas sem tradução; `09_validar_lote.py` exige paridade
 exata de todos os códigos de controle entre original e tradução
 (única exceção histórica: `《What do you want to do?》`, traduzida sem
 《》 no lote 1). "Why do I..." dos prints é texto nos frames do vídeo
-`movie/opening_demo_010.mods` — sem reencodificação viável, vai para o
+`movie/opening_demo_010.mods` — legendado na v3 (ver abaixo); antes ia para o
 RELATORIO final como resto em inglês.
 
 Denominador corrigido, de 40.332 ocorrências / 32.200 únicas extraídas:
@@ -219,7 +219,7 @@ e vídeo é frente separada, fora desta contagem.
   fase), todos com prova de reimportação (pixels/paleta/células,
   resto do SIR0 intacto) e folhas de prova locais. O que resta em
   inglês/japonês em gráfico está documentado acima com motivo;
-  vídeo MODS (82) sem redesenho viável.
+  vídeo MODS (82): 77 sem texto; os 5 com texto queimado foram legendados na v3.
 
 ## Executável (arm9/arm7/overlay/banner, 2026-12-18)
 
@@ -240,3 +240,50 @@ e vídeo é frente separada, fora desta contagem.
   objeto — não traduzidos; resolver com print da tela inicial/save.
 - Recompressão BLZ com `isArm9=True` (preserva prefixo de 0x4000/
   secure area) + `compressed_static_end` atualizado (0xBB0).
+
+## Banner do DS (v2, 2026-12-20)
+
+- Banner versão 1 em `0xC5600` (offset no header `0x68`): ícone
+  32×32 (0x20–0x21F) + paleta (0x220–0x23F) + 6 títulos UTF-16LE de
+  128 caracteres (0x240, um por idioma: JP/EN/FR/DE/IT/ES), todos
+  "Nine Hours, Nine Persons,\nNine Doors\nAksys Games" no original.
+- CRC16 do banner em +0x02 sobre +0x20..0x83F (polinômio refletido
+  0xA001, init 0xFFFF — o mesmo do header em 0x15E); conferido contra
+  o original (0x1140) antes de editar.
+- v2 (`scripts/19_montar_v2_banner.py`, sobre o build v1 aprovado):
+  os 6 slots viram "999: Nine Hours, Nine Persons,\nNine Doors •
+  Tradução PT-BR\nTraduções: TheNobre". O título completo numa linha
+  (41 caracteres) estouraria a largura que os menus mostram sem
+  cortar (original: no máximo 25/linha), então foi quebrado em duas
+  linhas e "Tradução PT-BR" entrou na segunda — 3 linhas, padrão do
+  Avalon Code. Ícone/paleta intactos; header intacto (CRC continua
+  válido); diff v1×v2 = 464 bytes, todos dentro do banner.
+
+
+## Vídeos (v3, 2026-12-20)
+
+`movie/` tem 82 MODS (MODSN3/Mobiclip, 256×192). CORREÇÃO v3.1: a
+maioria TEM áudio embutido (vx_audio estéreo; header +0x18 flag=1,
++0x1A canais=2, +0x1C taxa 24000/32000/32768 Hz) — o ffprobe do
+sistema não reconhece o codec e a auditoria da v3 concluiu errado
+que não havia áudio; a re-codificação só de frames (-an) deixou os
+5 vídeos mudos. O ffprobe do mobipeg enxerga o stream vx_audio.
+Correção: remux vídeo legendado (copy) + áudio original decodificado
+re-codificado pelo muxer com `-mo_audio codebook`
+(scripts/24_montar_v3_1_audio.py). Só 5 têm texto queimado: `opening_demo_010`
+(abertura), `prea_010`/`preb_010` (prévias), `seekawayout_010` e
+`youfoundit_010`. Na v3 os 5 ganharam legenda PT-BR fixa na base
+inferior no padrão do Thiago (amarelo queimado #FFBE00 + contorno
+preto, Liberation Sans Bold 18px centrada, baseline a 14px da borda,
+sem tarja), com o texto EN apagado/limpo onde viável e timing por
+bloco. Re-codificação: encoder mobipeg do Avalon, `-mobiclip 2
+-moflex 0` (tabelas DS; moflex=1 trava o jogo), qp 18, mesmos
+fps/frames/dimensões, arquivos menores que os originais. Scripts
+20-23; folhas de prova locais em `build/videos_v3/`. Resíduos
+declarados no RELATORIO do zip v3. Na v3.2 (pedido do Thiago), os
+5 vídeos foram refeitos dos frames originais intactos, deixando as
+palavras em inglês de fundo e queimando só a legenda PT-BR por
+cima (sem apagar/inpainting/borrões; painel RED volta a "VACANT"),
+com o áudio original preservado pelo remux da v3.1
+(scripts/25_montar_v3_2_sem_borroes.py; folhas em
+build/videos_v3_2/).

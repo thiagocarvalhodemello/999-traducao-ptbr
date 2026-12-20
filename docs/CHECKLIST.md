@@ -57,3 +57,36 @@
 - [x] Patch `.xdelta` v1 gerado (1.245.371 bytes) e testado em cópia limpa: reproduz o build byte a byte
 - [ ] Conferência visual no melonDS (roteiro em PROCESSO.md)
 - [x] Zip final `999_ptbr_v1.zip` (2.800.679 bytes) com patch + LEIA-ME.txt + RELATORIO.txt + scripts 00–18 + tabelas TSV; sem ROM/extraídos/texturas
+
+## Fase 9 — v2 (banner personalizado, 2026-12-20)
+- [x] Banner do DS personalizado nos 6 idiomas (padrão Avalon Code): "999: Nine Hours, Nine Persons, / Nine Doors • Tradução PT-BR / Traduções: TheNobre" (título completo numa linha, 41 caracteres, estouraria a largura dos menus; quebrado em duas linhas); ícone original mantido; CRC16 do banner recalculado; header intacto (`scripts/19_montar_v2_banner.py`)
+- [x] Diff v1 x v2: 464 bytes alterados, todos dentro da região do banner (títulos + CRC); ícone/paleta e header idênticos
+- [x] Patch `999_ptbr_v2.xdelta` (1.245.450 bytes) contra a ROM original exata, validado em cópia limpa byte a byte; recusa a ROM já traduzida (v1) como base
+- [x] Zip `999_ptbr_v2.zip` (2.804.752 bytes, 25 arquivos): patch + LEIA-ME/RELATORIO atualizados (incl. dica de limpar cache de banner do TWiLight Menu++/flashcard) + scripts 00–19 + tabelas; sem ROM/extraídos/texturas
+- [ ] Conferência do Thiago: banner no melonDS/TWiLight Menu++ e boot normal; push/release só com aprovação dele
+
+## Fase 9 — v3 (vídeos legendados, 2026-12-20)
+- [x] Auditoria dos 82 vídeos MODS: só 5 têm texto queimado (abertura, prévias A/B, seekawayout, youfoundit); formato MODSN3/Mobiclip igual ao do Avalon Code (a auditoria concluiu errado que não havia áudio embutido — ver v3.1)
+- [x] 5 vídeos legendados no padrão do Thiago: legenda fixa na base inferior (Liberation Sans Bold 18px, centrada, baseline a 14px da borda), amarelo queimado #FFBE00 + contorno preto, SEM tarja/caixa escura; texto EN apagado/limpo onde viável, timing por bloco conferido frame a frame (scripts 20-22; folhas de prova em build/videos_v3/)
+- [x] Re-codificação Mobiclip tabelas DS (-mobiclip 2 -moflex 0, qp 18); mesmos fps/frames/dimensões; tamanhos menores que os originais nos 5
+- [x] Build v3 = v2 (banner incluído) + 5 vídeos; prova arquivo a arquivo: só os 5 movie/*.mods diferem da v2, banner/arm9/arm7 idênticos (`scripts/23_montar_v3_videos.py`)
+- [x] Patch `999_ptbr_v3.xdelta` (5.248.983 bytes) contra a ROM original exata, validado em cópia limpa byte a byte; recusa a ROM já traduzida (v2) como base
+- [x] Zip `999_ptbr_v3.zip` (6.830.306 bytes, 29 arquivos): patch + LEIA-ME/RELATORIO v3 (resto "Why do I..." removido; resíduos de vídeo declarados) + scripts 00-23 + tabelas; sem ROM/extraídos/texturas/vídeos originais
+- [ ] Conferência do Thiago em jogo: abertura sem travar e legendada, prévias, PROCURE UMA SAÍDA!/VOCÊ ACHOU, banner; push/release só com aprovação dele
+
+## Fase 9 — v3.1 (correção do áudio dos vídeos, 2026-12-20)
+- [x] Thiago testou a v3: legendas perfeitas, mas abertura SEM ÁUDIO. Causa: os MODS têm áudio embutido vx_audio (header +0x18 flag/canais, +0x1C taxa); o ffprobe do sistema não reconhece o codec, a auditoria da v3 disse "sem áudio" e a re-codificação só de frames (-an) zerou o stream nos 5 vídeos
+- [x] Correção (`scripts/24_montar_v3_1_audio.py`): remux de cada vídeo legendado (vídeo em copy, legendas idênticas) com o áudio do MODS original decodificado e re-codificado pelo muxer mobipeg `-mo_audio codebook` (vx_audio); header de áudio igual ao original, mesmos frames/fps/dimensões, mesmo nº de amostras, correlação 0,965–0,991 com o áudio original
+- [x] Build v3.1 = v3 + 5 vídeos com áudio; prova arquivo a arquivo: só os 5 movie/*.mods diferem da v3, banner/arm9/arm7 idênticos
+- [x] Patch `999_ptbr_v3.1.xdelta` (6.578.945 bytes) contra a ROM original exata, validado em cópia limpa byte a byte; recusa a ROM já traduzida (v3) como base
+- [x] Zip `999_ptbr_v3.1.zip` (8.166.366 bytes, 30 arquivos): patch + LEIA-ME/RELATORIO v3.1 + scripts 00-24 + tabelas; sem ROM/extraídos/texturas/vídeos originais
+- [ ] Conferência do Thiago em jogo: abertura COM áudio + legendas, prévias e vídeos curtos com som, banner; push/release só com aprovação dele
+
+## Fase 9 — v3.2 (vídeos sem borrões, 2026-12-20)
+- [x] Thiago aprovou legendas/áudio da v3.1 e pediu deixar as palavras em inglês de fundo, com as legendas PT-BR por cima, sem os borrões de limpeza
+- [x] 5 vídeos refeitos dos frames originais intactos (sem apagar/inpainting/máscara/borrão): só a legenda na base inferior (#FFBE00 + contorno preto, 18px, baseline a 14px, sem tarja), mesmos blocos/textos/timing da v3.1; painel RED volta a "VACANT" (legenda cobre o sentido) (`scripts/25_montar_v3_2_sem_borroes.py`, folhas em build/videos_v3_2/)
+- [x] Áudio original embutido preservado (remux `-mo_audio codebook`): header igual ao original, mesmo nº de amostras, correlação 0,965–0,991; vídeo -mobiclip 2 -moflex 0 qp 18, mesmos frames/fps/dimensões, re-decode OK
+- [x] Build v3.2 = v3.1 + 5 vídeos refeitos; prova arquivo a arquivo: só os 5 movie/*.mods diferem da v3.1, banner/arm9/arm7 idênticos
+- [x] Patch `999_ptbr_v3.2.xdelta` (7.796.566 bytes) contra a ROM original exata, validado em cópia limpa byte a byte; recusa a ROM já traduzida (v3.1) como base
+- [x] Zip `999_ptbr_v3.2.zip` (9.391.152 bytes, 31 arquivos): patch + LEIA-ME/RELATORIO v3.2 + scripts 00-25 + tabelas; sem ROM/extraídos/texturas/vídeos originais
+- [ ] Conferência do Thiago em jogo: abertura com áudio + legendas sem borrões, prévias, curtos, banner; push/release só com aprovação dele

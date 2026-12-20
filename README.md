@@ -17,6 +17,10 @@ Nine Persons, Nine Doors* (Nintendo DS, versão USA), feita por
   de título (com o crédito "Traduções: TheNobre"), menus e botões,
   inventário, mapa, calculadora, telas de final, botões e mensagens
   dos puzzles e itens com escrita.
+- **5 vídeos legendados** em português (abertura, prévias A/B,
+  "PROCURE UMA SAÍDA!" e "VOCÊ ACHOU"), com o áudio original e o
+  texto em inglês mantido ao fundo, como no jogo.
+- **Banner personalizado** do DS com o crédito "Traduções: TheNobre".
 - **Fonte com acentos** (á à â ã é ê í ó ô õ ú ç, maiúsculas e
   minúsculas) desenhada nas 4 fontes do jogo, com largura variável.
 - Nomes próprios mantidos como no original (Junpei, June, Lotus,
@@ -27,7 +31,6 @@ Nine Persons, Nine Doors* (Nintendo DS, versão USA), feita por
 
 - Senhas e códigos de puzzle cuja lógica depende das letras em inglês
   (ALL-ICE, EMERGENCE e afins) — traduzir quebraria os puzzles.
-- O "Why do I..." da abertura, gravado dentro do vídeo do jogo.
 - Escrita de cenário fotográfico e rabiscos ilegíveis por design.
 
 Os detalhes estão no `RELATORIO.txt` do pacote.
@@ -45,8 +48,8 @@ Você precisa da ROM americana (USA) do jogo, em `.nds`:
 1. Baixe o pacote da versão mais recente em **Releases** e extraia.
 2. Faça backup da ROM original e trabalhe numa cópia.
 3. Abra o **DeltaPatcher**: em "Original file" escolha a ROM original,
-   em "XDelta patch" escolha `999_ptbr_v1.xdelta`, clique em
-   "Apply patch" e salve com um nome novo (ex.: `999_ptbr_v1.nds`).
+   em "XDelta patch" escolha `999_ptbr_v3.2.xdelta`, clique em
+   "Apply patch" e salve com um nome novo (ex.: `999_ptbr_v3.2.nds`).
    (Também funciona com o xdelta UI — passo a passo no `LEIA-ME.txt`.)
 4. Abra o arquivo novo no melonDS ou no seu flashcard e jogue.
 
